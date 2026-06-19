@@ -1,0 +1,147 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+
+collections:
+  - name: "site"
+    label: "Сайт"
+    files:
+      - file: "content/content.json"
+        name: "content"
+        label: "Контент лендинга"
+        extension: json
+        fields:
+          - label: "Главный экран"
+            name: "hero"
+            widget: object
+            fields:
+              - { label: "Текст слева", name: "introLeft", widget: text }
+              - { label: "Текст справа", name: "introRight", widget: text }
+              - label: "Заголовок (по строкам)"
+                name: "headline"
+                widget: list
+                field: { label: "Строка", name: "line", widget: string }
+              - { label: "Фото изделия", name: "productImage", widget: image, required: false }
+              - { label: "Метка 1 — название", name: "meta1Title", widget: string }
+              - { label: "Метка 1 — значение", name: "meta1Value", widget: string }
+              - { label: "Метка 2 — название", name: "meta2Title", widget: string }
+              - { label: "Метка 3 — название", name: "meta3Title", widget: string }
+              - { label: "Метка 3 — значение", name: "meta3Value", widget: string }
+
+          - label: "Команда"
+            name: "team"
+            widget: list
+            fields:
+              - { label: "Имя", name: "name", widget: string }
+              - { label: "Должность", name: "role", widget: string }
+              - { label: "Фото", name: "photo", widget: image, required: false }
+
+          - label: "Цифры (статистика)"
+            name: "stats"
+            widget: list
+            fields:
+              - { label: "Значение", name: "value", widget: string }
+              - { label: "Подпись", name: "label", widget: string }
+
+          - label: "Услуги"
+            name: "services"
+            widget: object
+            fields:
+              - { label: "Заголовок секции", name: "title", widget: string }
+              - { label: "Подзаголовок", name: "lead", widget: text }
+              - label: "Карточки"
+                name: "cards"
+                widget: list
+                fields:
+                  - label: "Иконка"
+                    name: "icon"
+                    widget: select
+                    options:
+                      - { label: "Формовка", value: "mold" }
+                      - { label: "Катер", value: "hull" }
+                      - { label: "Ёмкость", value: "tank" }
+                      - { label: "Бассейн", value: "pool" }
+                      - { label: "Автомобиль", value: "car" }
+                      - { label: "Водосток", value: "gutter" }
+                  - { label: "Название", name: "title", widget: string }
+                  - { label: "Описание", name: "text", widget: text }
+                  - label: "Теги"
+                    name: "tags"
+                    widget: list
+                    field: { label: "Тег", name: "tag", widget: string }
+
+          - label: "Материал"
+            name: "material"
+            widget: object
+            fields:
+              - { label: "Заголовок", name: "title", widget: string }
+              - { label: "Описание", name: "lead", widget: text }
+              - label: "Преимущества (список)"
+                name: "bullets"
+                widget: list
+                field: { label: "Пункт", name: "item", widget: string }
+              - { label: "Фото", name: "photo", widget: image, required: false }
+              - label: "Характеристики"
+                name: "stats"
+                widget: list
+                fields:
+                  - { label: "Значение", name: "value", widget: string }
+                  - { label: "Единица", name: "unit", widget: string }
+                  - { label: "Подпись", name: "label", widget: string }
+
+          - label: "Производственный цикл"
+            name: "process"
+            widget: object
+            fields:
+              - { label: "Заголовок", name: "title", widget: string }
+              - label: "Этапы"
+                name: "steps"
+                widget: list
+                fields:
+                  - { label: "Название", name: "title", widget: string }
+                  - { label: "Описание", name: "text", widget: text }
+
+          - label: "Проекты"
+            name: "projects"
+            widget: object
+            fields:
+              - { label: "Заголовок", name: "title", widget: string }
+              - { label: "Подзаголовок", name: "lead", widget: text }
+              - label: "Работы"
+                name: "items"
+                widget: list
+                fields:
+                  - { label: "Название", name: "title", widget: string }
+                  - { label: "Категория", name: "category", widget: string }
+                  - { label: "Фото", name: "photo", widget: image, required: false }
+                  - { label: "Большая плитка", name: "big", widget: boolean, default: false }
+
+          - label: "Блок заявки"
+            name: "cta"
+            widget: object
+            fields:
+              - { label: "Заголовок", name: "title", widget: string }
+              - { label: "Подзаголовок", name: "sub", widget: text }
+
+          - label: "Контакты"
+            name: "contacts"
+            widget: object
+            fields:
+              - { label: "Телефон", name: "phone", widget: string }
+              - { label: "E-mail", name: "email", widget: string }
+              - { label: "Адрес", name: "address", widget: string }
+              - label: "Часы работы"
+                name: "hours"
+                widget: list
+                fields:
+                  - { label: "Дни", name: "days", widget: string }
+                  - { label: "Время", name: "time", widget: string }
+
+          - label: "Подвал"
+            name: "footer"
+            widget: object
+            fields:
+              - { label: "О компании", name: "about", widget: text }
